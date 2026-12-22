@@ -1,30 +1,27 @@
 # Miro Extensions
 
-A community extension repository intended for compatible manga-reader apps, including Yugen.
+A lightweight extension-store entry point for Yugen and compatible Mihon-style readers.
 
 ## Repository URL
 
 `https://raw.githubusercontent.com/SteveCorner65/Miro-Extensions/main`
 
-Add this repository URL in the app's external extension repositories setting.
+Add this URL in Yugen's external extension repositories setting.
+
+## Catalog
+
+Miro currently forwards to the **Strict / SAFE-only** catalog maintained by [Extensions No NSFW](https://github.com/MO350AZ/extensions-no-nsfw). This avoids building or repackaging extensions ourselves.
+
+At the time of setup (22 December 2026), the upstream catalog contained 627 extensions, including 51 Arabic-language source entries. The upstream index is refreshed automatically, so versions and source availability can change.
 
 ## Compatibility
 
-The repository starts with the legacy Mihon-compatible `index.min.json` format. Yugen's repository loader supports this format, as well as newer extension-store indexes.
+- Yugen supports the `repo.json` `index_v2` pointer used here.
+- The upstream index provides the extension metadata and direct APK release URLs.
+- Miro does not rebuild or modify upstream APKs.
 
-## Current status
+## Important
 
-- [x] Repository initialized.
-- [x] Empty extension index published.
-- [ ] First source extension added.
-- [ ] APK build and installation verified in Yugen.
+The upstream strict catalog only retains entries labeled `SAFE`. This is a catalog-level content filter, not a guarantee that every linked website will always be online or that every chapter has been individually tested on a device.
 
-No extension is published yet. An empty index is intentional: it avoids advertising an unbuilt or untested package.
-
-## Publishing policy
-
-Extensions will be added only when their source permits automated access and redistribution through a reader extension. The repository will not bypass access controls, scrape prohibited content, or publish extensions that expose age-restricted material.
-
-## Updates
-
-Each published extension will include its source name, language, package identifier, version, and APK artifact in the repository index.
+Miro is an independent entry point and is not affiliated with the upstream maintainers.
