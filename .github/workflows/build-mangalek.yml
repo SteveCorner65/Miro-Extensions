@@ -41,6 +41,9 @@ jobs:
       - name: Prepare Miro signing key and select Mangalek only
         env:
           SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          ALIAS: ${{ secrets.ALIAS }}
+          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           set -euo pipefail
           if [ -z "$SIGNING_KEY" ]; then
@@ -90,7 +93,11 @@ jobs:
           FINGERPRINT="$(keytool -exportcert -keystore keiyoushi/signingkey.jks -alias "$ALIAS" -storepass "$KEY_STORE_PASSWORD" | sha256sum | awk '{print $1}')"
           BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
           "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK" | tee /tmp/miro-apk-signature.txt
-          grep -qi "$FINGERPRINT" /tmp/miro-apk-signature.txt
+          SIGNER_FINGERPRINT="$(sed -n 's/.*SHA-256 digest: //p' /tmp/miro-apk-signature.txt | head -n 1 | tr -d ':' | tr '[:upper:]' '[:lower:]')"
+          if [ "$SIGNER_FINGERPRINT" != "$FINGERPRINT" ]; then
+            echo "::error::APK signer fingerprint does not match the Miro keystore."
+            exit 1
+          fi
 
           APK_NAME="$(basename "$APK")"
           python3 - "$INFO" "$APK" "$ICON" "$FINGERPRINT" "$APK_NAME" <<'PY'
@@ -173,7 +180,7 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add repo.json index.pb "icon/$(basename "icon/eu.kanade.tachiyomi.extension.ar.mangalek.png")"
+          git add repo.json index.pb icon/
           if ! git diff --cached --quiet; then
             git commit -m "Publish Mangalek extension catalog"
             git push
