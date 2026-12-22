@@ -1,27 +1,36 @@
 # Miro Extensions
 
-A lightweight extension-store entry point for Yugen and compatible Mihon-style readers.
+Independent extension repository for Yugen and compatible Mihon-style readers.
 
 ## Repository URL
 
 `https://raw.githubusercontent.com/SteveCorner65/Miro-Extensions/main`
 
-Add this URL in Yugen's external extension repositories setting.
+Add this base URL in Yugen's external extension repositories setting.
 
-## Catalog
+## Published extensions
 
-Miro currently forwards to the **Strict / SAFE-only** catalog maintained by [Extensions No NSFW](https://github.com/MO350AZ/extensions-no-nsfw). This avoids building or repackaging extensions ourselves.
+| Extension | Language | Content classification | Status |
+|---|---|---|---|
+| Mangalek (مانجا ليك) | Arabic | SAFE | First source; built and published through GitHub Actions |
 
-At the time of setup (22 December 2026), the upstream catalog contained 627 extensions, including 51 Arabic-language source entries. The upstream index is refreshed automatically, so versions and source availability can change.
+Only extensions explicitly classified as SAFE in their upstream source metadata are eligible for this repository. Classification is checked again during every build; a changed or missing SAFE classification stops publication.
 
-## Compatibility
+## Build and signing
 
-- Yugen supports the `repo.json` `index_v2` pointer used here.
-- The upstream index provides the extension metadata and direct APK release URLs.
-- Miro does not rebuild or modify upstream APKs.
+Mangalek is built from the reviewed Keiyoushi source revision pinned in `.github/workflows/build-mangalek.yml`. The APK is signed with the Miro keystore, and the catalog publishes the matching signing fingerprint.
 
-## Important
+The workflow requires these GitHub Actions repository secrets:
 
-The upstream strict catalog only retains entries labeled `SAFE`. This is a catalog-level content filter, not a guarantee that every linked website will always be online or that every chapter has been individually tested on a device.
+- `SIGNING_KEY`: base64-encoded JKS keystore
+- `ALIAS`: key alias
+- `KEY_STORE_PASSWORD`: keystore password
+- `KEY_PASSWORD`: private-key password
 
-Miro is an independent entry point and is not affiliated with the upstream maintainers.
+Never commit the keystore or its passwords. Keep a secure backup of the keystore: every future update must use the same key or Android will reject it as an update.
+
+## Licensing and attribution
+
+Mangalek source code is maintained by the Keiyoushi contributors and is used under the license in the upstream `keiyoushi/extensions-source` repository. This repository builds the source; it does not claim authorship of the original extension.
+
+Miro Extensions is an independent project and is not affiliated with Keiyoushi or the Mangalek website.
