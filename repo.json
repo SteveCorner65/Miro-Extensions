@@ -1,8 +1,9 @@
 {
-  "index_v2": "https://raw.githubusercontent.com/MO350AZ/extensions-no-nsfw/repo/strict/index.pb",
+  "index_v2": "https://raw.githubusercontent.com/SteveCorner65/Miro-Extensions/main/index.pb",
   "meta": {
     "name": "Miro Extensions",
+    "shortName": "MIRO",
     "website": "https://github.com/SteveCorner65/Miro-Extensions",
-    "signingKeyFingerprint": "9add655a78e96c4ec7a53ef89dccb557cb5d767489fac5e785d671a5a75d4da2"
+    "signingKeyFingerprint": ""
   }
 }
